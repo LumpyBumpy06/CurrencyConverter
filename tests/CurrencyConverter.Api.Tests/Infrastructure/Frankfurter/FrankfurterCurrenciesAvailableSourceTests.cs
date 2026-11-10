@@ -24,11 +24,13 @@ public sealed class FrankfurterCurrenciesAvailableSourceTests
                     [
                         {
                             "iso_code": "USD",
-                            "name": "United States Dollar"
+                            "name": "United States Dollar",
+                            "type": "currency"
                         },
                         {
                             "iso_code": "EUR",
-                            "name": "Euro"
+                            "name": "Euro",
+                            "type": "currency"
                         }
                     ]
                     """,
