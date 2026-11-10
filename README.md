@@ -64,6 +64,10 @@ AI generated suggestions were reviewed and adapted during development. I made th
 - Add `CancellationToken` support to `IExchangeRateSource` and `CurrencyConversionService`, allowing external requests to be cancelled when no longer needed.
 - Optimise same currency conversions. A conversion such as GBP to GBP should return an exchange rate of 1 without calling the external provider.
 - Clarify distinction between the provider's rate date (`RateDate`) and when the rate was retrieved by our backend (`RetrievedAt`).
+- Add a Caching Layer (decorator pattern) that is used around all Adaptors.
+- Finish the logging system as started in appsettings
+- Handle API failure more gracefully - partial success vs failing early and blowing up everything.
+- Add conversion support for crypto and metals
 
 ### Testing
 

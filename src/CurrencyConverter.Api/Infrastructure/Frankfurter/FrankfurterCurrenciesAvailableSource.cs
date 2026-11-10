@@ -32,11 +32,16 @@ public sealed class FrankfurterCurrenciesAvailableSource : ICurrenciesAvailableS
         }
 
         return currencyResponses
+            .Where(currency => String.Equals(currency.Type, CurrencyAssetType, StringComparison.OrdinalIgnoreCase))
             .Select(currency => new Currency(currency.IsoCode, currency.Name))
             .ToArray();
     }
 
     private sealed record FrankfurterCurrencyResponse(
         [property: JsonPropertyName("iso_code")] string IsoCode,
-        [property: JsonPropertyName("name")] string Name);
+        [property: JsonPropertyName("name")] string Name,
+        [property: JsonPropertyName("type")] string Type
+    );
+
+    private const string CurrencyAssetType = "currency";
 }
